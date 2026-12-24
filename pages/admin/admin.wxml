@@ -1,0 +1,83 @@
+<view class="page">
+  <view class="ah"><image class="ico" src="/assets/icons/shield.png" mode="aspectFit" /><view><view style="font-size:30rpx;font-weight:800">数据维护 · 管理员</view><view class="sub" style="font-size:20rpx;margin-top:4rpx">人工校准主播池与卡牌数据，改动即时联动全站</view></view></view>
+
+  <view class="atabs">
+    <view class="atab {{tab===item.k?'on':''}}" wx:for="{{tabs}}" wx:key="k" bindtap="switchTab" data-k="{{item.k}}">{{item.label}}</view>
+  </view>
+
+  <!-- 主播池 -->
+  <block wx:if="{{tab==='anchors'}}">
+    <view class="tip2">主播池为全站数据源。新增/编辑会同步影响卡池总量、卡册进度、分榜与徽章；「主播徽章」非空时自动派生一张成长卡。</view>
+    <view class="btn btn-main" style="margin-bottom:20rpx" bindtap="addAnchor"><image class="ico" src="/assets/icons/plus.png" mode="aspectFit" style="filter:brightness(0) invert(1)" />新增主播</view>
+    <view class="acard card" wx:for="{{anchors}}" wx:key="id">
+      <view class="between"><view class="an">{{item.real_id}} <text class="muted" style="font-size:20rpx;font-weight:400">{{item.alias}}</text></view><text class="tag R" wx:if="{{item.badge}}">徽章 {{item.badge}}</text></view>
+      <view class="ad">{{item.years.length}} 个年份 · {{item.platform}} {{item.huya_id}} · {{item.has_board ? '有分榜' : '无分榜'}}</view>
+      <view class="row" style="gap:14rpx;margin-top:16rpx"><view class="btn btn-sm btn-line grow" bindtap="editAnchor" data-id="{{item.id}}">编辑</view><view class="btn btn-sm btn-line grow" bindtap="editCards" data-id="{{item.id}}">卡牌数据</view></view>
+    </view>
+  </block>
+
+  <!-- 卡牌数据 -->
+  <block wx:if="{{tab==='cards'}}">
+    <view class="tip2">逐张维护「主播 × 年份」卡：等级、事件标题、描述、评级理由、真实图片与专属 BGM。保存后卡册、详情与抽卡结果即时生效。</view>
+    <view class="fld2"><text>选择主播</text><picker range="{{anchorNames}}" range-key="label" value="{{cardAidx}}" bindchange="onCardAnchor"><view class="pv2">{{cardAnchorLabel}}</view></picker></view>
+    <view class="ccard card" wx:for="{{editCardsList}}" wx:key="cid">
+      <view class="between"><text class="cn2">{{item.name}}</text><text class="tag {{item.grade}}">{{item.grade}}</text></view>
+      <view class="fld2"><text>等级</text><picker range="{{grades}}" value="{{item.gi}}" data-i="{{index}}" bindchange="onGrade"><view class="pv2">{{item.gradeText}}</view></picker></view>
+      <view class="fld2"><text>BGM</text><picker range="{{bgmNames}}" value="{{item.bi}}" data-i="{{index}}" bindchange="onBgm"><view class="pv2">{{item.bgmText}}</view></picker></view>
+      <view class="fld2 col"><text>事件标题</text><input value="{{item.title}}" data-i="{{index}}" bindinput="onTitle" placeholder="如：亚一狙诞生" /></view>
+      <view class="fld2 col"><text>年份关键词（逗号分隔）</text><input value="{{item.keywords}}" data-i="{{index}}" bindinput="onKeywords" placeholder="如：亚一狙, TYLOO, 首秀21杀" /></view>
+      <view class="fld2 col"><text>卡牌描述</text><textarea value="{{item.descr}}" data-i="{{index}}" bindinput="onDescr" placeholder="填写该年份的关键事件与故事…" /></view>
+      <view class="fld2 col"><text>评级理由</text><textarea value="{{item.reason}}" data-i="{{index}}" bindinput="onReason" placeholder="填写评级依据…" /></view>
+      <view class="fld2 col"><text>卡面图</text>
+        <view class="imgup">
+          <image wx:if="{{item.imageUrl || item.hasCustom}}" class="prev" src="{{item.imageUrl || item.previewSrc}}" mode="aspectFill" />
+          <view wx:else class="prev"></view>
+          <view class="btn btn-sm btn-soft" data-i="{{index}}" bindtap="chooseCardImage">上传自定义图片</view>
+        </view>
+        <view class="sub" style="font-size:19rpx;color:#97A39E">{{item.imageText}} · 上传后替换原图，也可在下方选择预置图</view>
+        <picker range="{{imageNames}}" value="{{item.ii}}" data-i="{{index}}" bindchange="onImage"><view class="pv2" style="padding:12rpx 0">切换预置图 ›</view></picker>
+      </view>
+      <view wx:if="{{item.isBadge}}" class="badge-note">徽章成长卡：等级由不重复评论人数自动决定，此处等级只读展示。</view>
+    </view>
+    <view class="btn btn-main" style="margin-top:20rpx" bindtap="saveCards">保存卡牌数据</view>
+  </block>
+
+  <!-- 用户与权限 -->
+  <block wx:if="{{tab==='users'}}">
+    <view class="tip2">已登录用户自动进入用户表。你已设为管理员；可在此将其他用户设为管理员或取消。改动即时写入云端 profiles 表。</view>
+    <view wx:if="{{users.length===0}}" class="empty" style="padding:40rpx 0">暂无用户，请先在体验版中登录</view>
+    <view class="ucard2 card" wx:for="{{users}}" wx:key="id">
+      <view class="uav"><image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" /><text wx:else>{{item.av}}</text></view>
+      <view class="grow"><view class="un2">{{item.nick}}</view><view class="sub" style="font-size:20rpx;margin-top:4rpx">ID {{item.wechatId}}</view></view>
+      <text class="amin {{item.isAdmin?'on':''}}" data-id="{{item.id}}" bindtap="toggleAdmin">{{item.isAdmin ? '取消管理员' : '设为管理员'}}</text>
+    </view>
+  </block>
+
+  <!-- 说明 -->
+  <block wx:if="{{tab==='help'}}">
+    <view class="hcard card"><view class="ht">可维护字段</view><view class="hl">· 主播池：真实 ID / 别名 / 本名 / 年份 / 上下架 / 分榜 / 主播徽章 / 徽章核实来源 / 平台 ID / 虎牙 ID / 抖音 ID / B站 ID</view><view class="hl">· 卡牌数据：逐卡等级、事件标题、关键词、描述、评级理由、真实图片、专属 BGM</view><view class="hl">· 用户与权限：isAdmin / role / wechatId 管理员标识</view></view>
+    <view class="hcard card"><view class="ht">技术实现</view><view class="hl">· 微信登录：wx.login + signInWithWechat 获取 openid 会话</view><view class="hl">· 云数据：anchors / cards / user_cards / profiles / card_comments / comment_likes / coin_tasks / badge_growth 表（RLS 隔离）</view><view class="hl">· 分享：onShareAppMessage / onShareTimeline（朋友圈 Beta 仅 Android）</view><view class="hl">· 内容安全：留言经 msgSecCheck 检测后写入</view></view>
+  </block>
+</view>
+
+<!-- 主播编辑弹层 -->
+<view wx:if="{{edit.show}}" class="mask" bindtap="closeEdit"></view>
+<view wx:if="{{edit.show}}" class="sheet sheet-form">
+  <view class="sh"><image class="ico" src="/assets/icons/shield.png" mode="aspectFit" /><text>{{edit.isNew ? '新增主播' : '编辑主播'}}</text><view class="x" bindtap="closeEdit"><image class="ico" src="/assets/icons/close.png" mode="aspectFit" /></view></view>
+  <view class="fld2"><text>真实 ID</text><input value="{{f.real_id}}" data-k="real_id" bindinput="onField" placeholder="如 DANK1NG" /></view>
+  <view class="fld2"><text>主播徽章</text><input value="{{f.badge}}" data-k="badge" bindinput="onField" placeholder="如 铁O（非空自动生成徽章卡）" /></view>
+  <view class="fld2"><text>别名</text><input value="{{f.alias}}" data-k="alias" bindinput="onField" /></view>
+  <view class="fld2"><text>本名</text><input value="{{f.real_name}}" data-k="real_name" bindinput="onField" /></view>
+  <view class="fld2"><text>年份（逗号分隔）</text><input value="{{f.yearsStr}}" data-k="yearsStr" bindinput="onField" placeholder="2019,2020,2021" /></view>
+  <view class="fld2"><text>直播平台</text><input value="{{f.platform}}" data-k="platform" bindinput="onField" /></view>
+  <view class="fld2"><text>虎牙 ID</text><input value="{{f.huya_id}}" data-k="huya_id" bindinput="onField" /></view>
+  <view class="fld2"><text>抖音 ID</text><input value="{{f.douyin_id}}" data-k="douyin_id" bindinput="onField" /></view>
+  <view class="fld2"><text>B站 ID</text><input value="{{f.bili_id}}" data-k="bili_id" bindinput="onField" /></view>
+  <view class="fld2 col"><text>主播简介</text><textarea value="{{f.story}}" data-k="story" bindinput="onField" /></view>
+  <view class="fld2 col"><text>主播备注（来源/粉丝量级/荣誉）</text><textarea value="{{f.remark}}" data-k="remark" bindinput="onField" /></view>
+  <view class="fld2 col"><text>徽章核实来源（直播间核实后可改）</text><input value="{{f.badge_verified}}" data-k="badge_verified" bindinput="onField" placeholder="如 虎牙直播间核实 / 抖音直播间核实" /></view>
+  <view class="row" style="gap:16rpx;margin-top:24rpx">
+    <view wx:if="{{!edit.isNew}}" class="btn btn-line" bindtap="delAnchor">删除</view>
+    <view class="btn btn-main grow" bindtap="saveAnchor">保存</view>
+  </view>
+</view>

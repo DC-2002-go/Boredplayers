@@ -1,0 +1,58 @@
+<view class="page" wx:if="{{c.cid}}">
+  <view class="dhead">
+    <text class="dn">{{c.name}}</text>
+    <text class="tag {{c.grade}}">{{c.grade}}</text>
+    <text class="sub" style="margin-left:auto">{{c.owned ? '已收录' : '未收录'}}</text>
+  </view>
+  <view class="sub" style="font-size:22rpx;margin:6rpx 0 20rpx">{{c.title}}{{c.alias ? ' · 别名「'+c.alias+'」' : ''}}</view>
+
+  <view class="dimg card"><image src="{{c.image}}" mode="aspectFill" /></view>
+
+  <!-- BGM 播放条 -->
+  <view class="bgmbar" wx:if="{{c.bgm !== 'none'}}">
+    <image class="ico {{playing ? 'spin' : ''}}" src="/assets/icons/music.png" mode="aspectFit" /><text class="grow">{{c.bgmName}}</text>
+    <text class="bp" bindtap="playBgm">{{playing ? '❚❚ 暂停' : '▶ 播放'}}</text>
+  </view>
+
+  <!-- 徽章成长 -->
+  <view class="growbox card" wx:if="{{c.isBadge}}">
+    <view class="row"><image class="ico" src="/assets/icons/medal.png" mode="aspectFit" /><text style="font-weight:800;font-size:25rpx">粉丝共创成长</text><text class="sub" style="margin-left:auto;font-size:21rpx">{{growth.n}} 人共创</text></view>
+    <view class="pbar" style="margin-top:16rpx"><view class="pfill" style="width:{{growth.pct}}%"></view></view>
+    <view class="gtiers">
+      <view class="gtier {{t.grade}} {{t.on}}" wx:for="{{growth.tiers}}" wx:key="grade"><text>{{item.grade}}</text><text class="gl">{{item.label}}人</text></view>
+    </view>
+    <view class="sub" style="font-size:20rpx;line-height:1.6;margin-top:14rpx">不重复评论人数（重复只计一次）取历史峰值不降；等级实时联动抽卡概率。{{growth.next}}</view>
+  </view>
+
+  <view class="kws" wx:if="{{c.keywords.length}}"><text class="kw" wx:for="{{c.keywords}}" wx:key="*this">#{{item}}</text></view>
+  <view class="dt">年份故事</view><view class="dx">{{c.descr}}</view>
+  <view class="dt">评级理由</view><view class="dx">{{c.reason}}</view>
+
+  <view class="dmeta">
+    <view><text>主播</text><text class="b">{{c.realId}}</text></view>
+    <view><text>年份</text><text class="b">{{c.yearText}}</text></view>
+    <view><text>等级</text><text class="b">{{c.grade}}</text></view>
+  </view>
+
+  <!-- 主播账号信息 -->
+  <view class="dt"><image class="ico-s" src="/assets/icons/info.png" mode="aspectFit" /> 主播账号信息</view>
+  <view class="pid" wx:for="{{pids}}" wx:key="k"><text class="pk">{{item.label}}</text><text class="pv grow">{{item.v}}</text><text class="pc" bindtap="copyPid" data-v="{{item.v}}">复制</text></view>
+  <view class="note" wx:if="{{c.story}}"><text class="nl">主播简介</text><text class="nv">{{c.story}}</text></view>
+  <view class="note" wx:if="{{c.remark}}"><text class="nl">主播备注</text><text class="nv">{{c.remark}}</text></view>
+
+  <!-- 公共留言板 -->
+  <view class="dt"><image class="ico-s" src="/assets/icons/chat.png" mode="aspectFit" /> 卡牌留言板 · 共 {{cmts.length}} 条</view>
+  <view class="cmt" wx:for="{{cmts}}" wx:key="id">
+    <view class="cav"><image wx:if="{{item.avatar}}" src="{{item.avatar}}" mode="aspectFill" /><text wx:else>{{item.av}}</text></view>
+    <view class="cb"><view class="cn">{{item.nick}}</view><view class="cx">{{item.content}}</view></view>
+    <view class="like {{item.liked}}" bindtap="tapLike" data-id="{{item.id}}"><image class="ico-s" src="/assets/icons/heart.png" mode="aspectFit" /><text>{{item.likeText}}</text></view>
+  </view>
+  <view wx:if="{{cmts.length===0}}" class="empty" style="padding:30rpx 0">还没有留言，来抢沙发</view>
+
+  <view class="cmtin" wx:if="{{c.owned}}">
+    <input value="{{input}}" bindinput="onInput" placeholder="说说你对这张卡的看法…" maxlength="80" />
+    <view class="btn btn-sm btn-main" bindtap="postCmt">发表</view>
+  </view>
+  <view class="hint" wx:if="{{!c.owned}}">解锁该卡牌后即可参与留言（公共留言板）</view>
+  <view class="hint" wx:else>仅解锁该卡牌的用户可留言 · 对所有解锁者公开 · 点赞每人每条限一次</view>
+</view>

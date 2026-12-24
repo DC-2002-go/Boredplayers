@@ -1,0 +1,32 @@
+{
+  "pages": [
+    "pages/draw/draw",
+    "pages/album/album",
+    "pages/rank/rank",
+    "pages/settings/settings",
+    "pages/detail/detail",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarTitleText": "铁O传奇",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F6F5",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#87948F",
+    "selectedColor": "#2E9E8F",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/draw/draw", "text": "抽卡", "iconPath": "assets/tab/draw.png", "selectedIconPath": "assets/tab/draw_on.png" },
+      { "pagePath": "pages/album/album", "text": "卡册", "iconPath": "assets/tab/album.png", "selectedIconPath": "assets/tab/album_on.png" },
+      { "pagePath": "pages/rank/rank", "text": "排行榜", "iconPath": "assets/tab/rank.png", "selectedIconPath": "assets/tab/rank_on.png" },
+      { "pagePath": "pages/settings/settings", "text": "设置", "iconPath": "assets/tab/settings.png", "selectedIconPath": "assets/tab/settings_on.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,52 @@
+<view class="page">
+  <!-- 用户卡 / 微信登录 -->
+  <view class="ucard card" bindtap="tapUser">
+    <view class="ucav"><image wx:if="{{user.avatar}}" src="{{user.avatar}}" mode="aspectFill" /><text wx:else>{{user.av}}</text></view>
+    <view class="grow">
+      <view class="row" style="gap:10rpx"><text class="un">{{user.nick}}</text><text class="role {{user.isAdmin}}">{{user.roleText}}</text></view>
+      <view class="sub" style="font-size:21rpx;margin-top:6rpx">{{user.sub}}</view>
+    </view>
+    <image class="ico-s" src="/assets/icons/chevron.png" mode="aspectFit" />
+  </view>
+
+  <!-- 登录 / 微信资料面板 -->
+  <view wx:if="{{loginShow}}" class="login card">
+    <view class="lg-t">{{loginTitle}}</view>
+    <view class="sub" style="font-size:21rpx;line-height:1.7;margin:10rpx 0 20rpx">微信登录自动识别账号并云端保存进度。按微信规范，头像与昵称需由你主动授权：点下方按钮选微信头像、点昵称框可一键填入微信昵称。</view>
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image wx:if="{{avatarTmp || user.avatar}}" class="av-img" src="{{avatarTmp || user.avatar}}" mode="aspectFill" />
+      <view wx:else class="av-ph">＋</view>
+      <text>{{avatarTmp || user.avatar ? '点击更换微信头像' : '点击选择微信头像'}}</text>
+    </button>
+    <input class="nick-input" type="nickname" placeholder="点击填入微信昵称（当前：{{user.nick}}）" value="{{nickInput}}" bindinput="onNickInput" bindblur="onNickInput" bindconfirm="onNickInput" confirm-type="done" />
+    <view class="row" style="gap:16rpx;margin-top:20rpx">
+      <view class="btn btn-line grow" bindtap="closeLogin">{{isLoggedIn ? '稍后再说' : '取消'}}</view>
+      <view class="btn btn-main grow" bindtap="doLogin">{{isLoggedIn ? '保存资料' : '一键登录并保存'}}</view>
+    </view>
+    <view wx:if="{{isLoggedIn}}" class="logout-link" bindtap="logoutNow">退出登录</view>
+    <view wx:if="{{loginMsg}}" class="sub" style="font-size:21rpx;margin-top:16rpx">{{loginMsg}}</view>
+  </view>
+
+  <view class="sec-title"><image class="ico" src="/assets/icons/volume.png" mode="aspectFit" />偏好设置</view>
+  <view class="group card">
+    <view class="sitem"><image class="ico" src="/assets/icons/volume.png" mode="aspectFit" /><text class="grow">音效</text><switch checked="{{sfx}}" bindchange="onSfx" color="#2E9E8F" /></view>
+    <view class="sitem"><image class="ico" src="/assets/icons/music.png" mode="aspectFit" /><text class="grow">背景音乐</text><switch checked="{{bgmOn}}" bindchange="onBgm" color="#2E9E8F" /></view>
+    <view class="sitem"><image class="ico" src="/assets/icons/refresh.png" mode="aspectFit" /><text class="grow">震动反馈</text><switch checked="{{vibrate}}" bindchange="onVibrate" color="#2E9E8F" /></view>
+  </view>
+
+  <view class="sec-title"><image class="ico" src="/assets/icons/share.png" mode="aspectFit" />社交与数据</view>
+  <view class="group card">
+    <view class="sitem" bindtap="openShare"><image class="ico" src="/assets/icons/share.png" mode="aspectFit" /><text class="grow">分享给好友 / 朋友圈</text><image class="ico-s" src="/assets/icons/chevron.png" mode="aspectFit" /></view>
+    <view class="sitem" bindtap="openAdmin"><image class="ico" src="/assets/icons/shield.png" mode="aspectFit" /><text class="grow">数据维护（管理员）</text><image class="ico-s" src="/assets/icons/chevron.png" mode="aspectFit" /></view>
+    <view class="sitem" bindtap="tapAbout"><image class="ico" src="/assets/icons/info.png" mode="aspectFit" /><text class="grow">关于</text><text class="muted" style="font-size:22rpx">v1.0 ›</text></view>
+  </view>
+
+  <view class="foot muted">铁O传奇 · 主播卡牌收藏小游戏<br />卡牌图片与主播信息仅用于原型演示，正式上线需取得授权</view>
+</view>
+
+<view wx:if="{{shareShow}}" class="mask" bindtap="closeShare"></view>
+<view wx:if="{{shareShow}}" class="sheet">
+  <view class="sh"><image class="ico" src="/assets/icons/share.png" mode="aspectFit" /><text>分享能力说明</text><view class="x" bindtap="closeShare"><image class="ico" src="/assets/icons/close.png" mode="aspectFit" /></view></view>
+  <view class="sub" style="line-height:1.9;margin:10rpx 0">已实现分享给微信好友（onShareAppMessage）与分享到朋友圈（onShareTimeline）。朋友圈为 Beta 能力，仅 Android、基础库 2.12.0+，由右上角菜单发起；iOS 需隐藏入口。分享为纯内容分享，不含诱导分享奖励。</view>
+  <button class="btn btn-main" open-type="share" style="margin-top:20rpx">分享给好友</button>
+</view>

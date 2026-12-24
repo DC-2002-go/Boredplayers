@@ -1,0 +1,39 @@
+<view class="page">
+  <!-- 收录进度 -->
+  <view class="atop card">
+    <view class="at-left">
+      <view class="at-num"><text class="big">{{ownCount}}</text><text class="small"> / {{totalCards}}</text></view>
+      <view class="sub" style="font-size:21rpx;margin-top:4rpx">已收录卡牌</view>
+    </view>
+    <view class="ring" style="background:conic-gradient(#2E9E8F {{pct*3.6}}deg,#E9EDEB 0deg)">
+      <view class="ring-in"><text>{{pct}}%</text></view>
+    </view>
+    <view class="at-right">
+      <view class="at-b">收集达人</view>
+      <view class="sub" style="font-size:20rpx;margin-top:6rpx">集齐全部年份解锁徽章</view>
+    </view>
+  </view>
+
+  <!-- 等级筛选 -->
+  <scroll-view scroll-x class="chips" show-scrollbar="{{false}}">
+    <view class="chip {{filter===item.k?'on':''}}" wx:for="{{filters}}" wx:key="k" bindtap="setFilter" data-k="{{item.k}}">{{item.label}}</view>
+  </scroll-view>
+
+  <!-- 卡牌网格 -->
+  <view class="grid">
+    <view class="gcard {{item.locked?'locked':''}}" wx:for="{{cards}}" wx:key="cid" bindtap="openCard" data-cid="{{item.cid}}" data-locked="{{item.locked}}">
+      <text wx:if="{{!item.locked}}" class="gg tag {{item.grade}}">{{item.grade}}</text>
+      <image wx:if="{{item.bgm}}" class="gmusic" src="/assets/icons/music.png" mode="aspectFit" />
+      <view class="ci"><image src="{{item.image}}" mode="aspectFill" /></view>
+      <view class="cb"><view class="gn">{{item.name}}</view><view class="gy">{{item.locked ? '未收录' : item.title}}</view></view>
+    </view>
+  </view>
+  <view wx:if="{{cards.length===0}}" class="empty">该等级暂无卡牌</view>
+
+  <!-- 碎片栏 -->
+  <view class="frag card">
+    <image class="ico" src="/assets/icons/coin.png" mode="aspectFit" />
+    <view class="grow"><view style="font-size:24rpx;font-weight:800">碎片 {{fragments}}</view><view class="sub" style="font-size:20rpx;margin-top:4rpx">重复卡牌自动分解为碎片，可兑换同等级卡牌</view></view>
+    <view class="btn btn-sm btn-soft" bindtap="exchange">兑换</view>
+  </view>
+</view>

@@ -1,0 +1,132 @@
+<view class="page">
+  <!-- 品牌栏 -->
+  <view class="brand">
+    <view class="bl"><image src="/assets/icons/egg.png" mode="aspectFit" /></view>
+    <view>
+      <view class="bt">铁O传奇</view>
+      <view class="bs">DANK1NG 主播卡牌收藏</view>
+    </view>
+    <view class="coin" bindtap="openCoins"><image class="ico" src="/assets/icons/diamond.png" mode="aspectFit" /><text>{{coins}}</text></view>
+  </view>
+
+  <!-- 签到 / 徽章 小按钮 -->
+  <view class="minis">
+    <view class="mini" bindtap="openCheckin"><image class="ico" src="/assets/icons/gift.png" mode="aspectFit" /><view><view class="mt">每日签到</view><view class="ms">+200 钻石</view></view></view>
+    <view class="mini" bindtap="openBadge"><image class="ico" src="/assets/icons/medal.png" mode="aspectFit" /><view><view class="mt">徽章墙</view><view class="ms">已解锁 {{badgeCount}} 枚</view></view></view>
+  </view>
+
+  <!-- 精选卡 -->
+  <view class="sec-title"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" />本季精选</view>
+  <view class="feature card" bindtap="tapFeature">
+    <view class="fimg">
+      <image src="{{feature.image}}" mode="aspectFill" />
+      <view class="fmask"></view>
+      <text class="ftag tag {{feature.grade}}">{{feature.grade}}</text>
+      <view class="fcap">{{feature.title}} · {{feature.year}}</view>
+    </view>
+    <view class="fbody">
+      <view class="row"><text class="fname">{{feature.realId}}</text><text class="tag {{feature.grade}}">{{feature.grade}}</text><text class="sub grow" style="text-align:right">{{feature.year}} 年卡</text></view>
+      <view class="fdesc">{{feature.desc}}</view>
+      <view class="btn btn-sm btn-soft fbtn" catchtap="tapFeature">查看卡牌故事 ›</view>
+    </view>
+  </view>
+
+  <!-- 概率公示 -->
+  <view class="rate card">
+    <view class="rhead">掉落概率公示 <text class="muted">（每次抽卡独立判定）</text></view>
+    <view class="rbar">
+      <block wx:for="{{rates}}" wx:key="g"><view class="rseg {{item.g}}" style="width:{{item.w}}%"></view></block>
+    </view>
+    <view class="rlegend">
+      <view class="rl" wx:for="{{rates}}" wx:key="g"><text class="tag {{item.g}}">{{item.g}}</text><text class="muted">{{item.p}}%</text></view>
+    </view>
+  </view>
+
+  <!-- 抽卡按钮 -->
+  <view class="drawbar">
+    <view class="btn btn-line dbtn" bindtap="drawOne"><image class="ico" src="/assets/icons/coin.png" mode="aspectFit" /><view><view>单抽</view><view class="ds">100 钻石</view></view></view>
+    <view class="btn btn-main dbtn" bindtap="drawTen"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" style="filter:brightness(0) invert(1)" /><view><view>十连抽</view><view class="ds">900 钻石</view></view></view>
+  </view>
+  <view class="tip">收录 {{ownCount}} / {{totalCards}} 张 · 碎片 {{fragments}}</view>
+</view>
+
+<!-- ============ 抽卡结果层（分级特效） ============ -->
+<view wx:if="{{result.show}}" class="result fx-{{result.maxG}} {{result.isTen ? '' : 'single'}}">
+  <!-- 高阶卡专属背景：光芒 / 星尘 / 扫光 -->
+  <view wx:if="{{result.rare}}" class="fx-bg">
+    <view class="fx-ray"></view><view class="fx-ray r2"></view><view class="fx-ray r3"></view>
+    <view class="fx-star s1">✦</view><view class="fx-star s2">✦</view><view class="fx-star s3">✧</view>
+    <view class="fx-star s4">✦</view><view class="fx-star s5">✧</view>
+  </view>
+  <view class="rh">
+    <text wx:if="{{result.rare}}" class="rh-badge">{{result.maxG}}</text>
+    <text class="rh-text">{{result.title}}</text>
+  </view>
+  <view class="rsub muted">{{result.isTen ? '十连召唤结果' : '本次召唤结果'}} · 点击卡牌查看详情</view>
+  <scroll-view scroll-y class="rscroll">
+    <view class="grid">
+      <view class="gcard fxcard {{item.grade}}" wx:for="{{result.list}}" wx:key="cid" style="animation-delay:{{index * 60}}ms" bindtap="tapResult" data-cid="{{item.cid}}">
+        <view wx:if="{{item.grade==='UR' || item.grade==='SP'}}" class="gshine"></view>
+        <text class="gg tag {{item.grade}}">{{item.grade}}</text>
+        <text wx:if="{{item.isNew}}" class="gnew">NEW</text>
+        <view class="ci"><image src="{{item.img}}" mode="aspectFill" /></view>
+        <view class="cb"><view class="gn">{{item.name}}</view><view class="gy">{{item.title}}</view></view>
+      </view>
+    </view>
+  </scroll-view>
+  <view class="racts">
+    <button class="btn btn-line rshare" open-type="share"><image class="ico" src="/assets/icons/share.png" mode="aspectFit" />炫耀战绩</button>
+    <view class="btn btn-main rclose" bindtap="closeResult">收下卡牌</view>
+  </view>
+</view>
+
+<!-- ============ 通用弹层 ============ -->
+<view wx:if="{{sheet.show}}" class="mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheet.show}}" class="sheet">
+  <view class="sh"><image class="ico" src="/assets/icons/{{sheet.icon}}.png" mode="aspectFit" /><text>{{sheet.title}}</text><view class="x" bindtap="closeSheet"><image class="ico" src="/assets/icons/close.png" mode="aspectFit" /></view></view>
+
+  <!-- 签到 -->
+  <block wx:if="{{sheet.type==='checkin'}}">
+    <view class="sub" style="margin:6rpx 0 20rpx">连续签到领取钻石，每日一次 +200 💎</view>
+    <view class="cal">
+      <view class="cday {{item.done}} {{item.today}}" wx:for="{{cal}}" wx:key="d"><text class="dn">第{{item.d}}天</text><image wx:if="{{item.done}}" class="ico-s" src="/assets/icons/check.png" mode="aspectFit" /><text wx:else class="dv">+200</text></view>
+    </view>
+    <view class="btn btn-main" style="margin-top:24rpx" bindtap="doCheckin">{{checkedToday ? '今日已签到' : '签到领 200 钻石'}}</view>
+  </block>
+
+  <!-- 徽章墙 -->
+  <block wx:if="{{sheet.type==='badge'}}">
+    <view class="sub" style="margin:6rpx 0 20rpx">集齐某主播全部年份卡牌即可解锁专属徽章</view>
+    <view class="badge-item" wx:for="{{badges}}" wx:key="id">
+      <image class="ico" src="/assets/icons/medal.png" mode="aspectFit" />
+      <view class="grow"><view class="bn">{{item.realId}} <text class="tag N" wx:if="{{!item.unlocked}}">未解锁</text><text class="tag R" wx:else>已解锁</text></view>
+        <view class="pbar"><view class="pfill" style="width:{{item.pct}}%"></view></view>
+        <view class="sub" style="font-size:21rpx;margin-top:6rpx">{{item.got}} / {{item.total}} 年份</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 钻石途径 -->
+  <block wx:if="{{sheet.type==='coins'}}">
+    <view class="sub" style="margin:6rpx 0 20rpx">初始 600 💎 · 单抽 100 / 十连 900</view>
+    <view class="task" wx:for="{{coinTasks}}" wx:key="k" bindtap="doTask" data-k="{{item.k}}">
+      <image class="ico" src="/assets/icons/{{item.icon}}.png" mode="aspectFit" />
+      <view class="grow"><view class="tn">{{item.title}}</view><view class="td">{{item.desc}}</view></view>
+      <text class="ts {{item.done}}">{{item.done ? '已完成' : item.btn}}</text>
+    </view>
+    <view class="tnote">合规说明：微信禁止「分享即得利益」的诱导分享，每日活跃奖励与分享行为解绑；灯牌截图需上传审核后发放。</view>
+  </block>
+
+  <!-- 灯牌上传 -->
+  <block wx:if="{{sheet.type==='fanbadge'}}">
+    <view class="sub" style="margin:6rpx 0 20rpx">上传粉丝灯牌截图，审核后按「灯牌等级 × 10」发放钻石</view>
+    <view class="fld"><text>灯牌等级</text><input type="number" value="{{fanLevel}}" bindinput="onFanLevel" placeholder="1-20" /></view>
+    <view class="btn btn-soft" bindtap="chooseFanImg">{{fanImg || '选择灯牌截图'}}</view>
+    <view class="btn btn-main" style="margin-top:24rpx" bindtap="submitFan">提交审核 · +{{fanReward}} 钻石</view>
+  </block>
+
+  <!-- 分享说明 -->
+  <block wx:if="{{sheet.type==='share'}}">
+    <view class="sub" style="line-height:1.9;margin:8rpx 0">本作已实现分享给微信好友与分享到朋友圈能力：点右上角「···」→ 分享给好友 / 分享到朋友圈。朋友圈分享为 Beta 能力，仅 Android、基础库 2.12.0+ 可用。分享定位为纯内容分享（稀有卡 / 战绩图），不含诱导分享奖励。</view>
+  </block>
+</view>

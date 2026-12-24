@@ -1,0 +1,10 @@
+{
+  "name": "tieo-legend-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "铁O传奇 · DANK1NG 主播卡牌收藏微信小游戏",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev",
+    "@tencent-ai/workbuddy-analytics": "latest"
+  }
+}
