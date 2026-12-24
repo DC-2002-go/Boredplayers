@@ -9,16 +9,16 @@
   ],
   "window": {
     "navigationBarTitleText": "铁O传奇",
-    "navigationBarBackgroundColor": "#ffffff",
-    "navigationBarTextStyle": "black",
-    "backgroundColor": "#F4F6F5",
-    "backgroundTextStyle": "light"
+    "navigationBarBackgroundColor": "#0D1330",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0A0F24",
+    "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#87948F",
-    "selectedColor": "#2E9E8F",
-    "backgroundColor": "#FFFFFF",
-    "borderStyle": "white",
+    "color": "#8490BC",
+    "selectedColor": "#F5C451",
+    "backgroundColor": "#0D1330",
+    "borderStyle": "black",
     "list": [
       { "pagePath": "pages/draw/draw", "text": "抽卡", "iconPath": "assets/tab/draw.png", "selectedIconPath": "assets/tab/draw_on.png" },
       { "pagePath": "pages/album/album", "text": "卡册", "iconPath": "assets/tab/album.png", "selectedIconPath": "assets/tab/album_on.png" },

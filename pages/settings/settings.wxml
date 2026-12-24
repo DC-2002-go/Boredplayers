@@ -29,9 +29,9 @@
 
   <view class="sec-title"><image class="ico" src="/assets/icons/volume.png" mode="aspectFit" />偏好设置</view>
   <view class="group card">
-    <view class="sitem"><image class="ico" src="/assets/icons/volume.png" mode="aspectFit" /><text class="grow">音效</text><switch checked="{{sfx}}" bindchange="onSfx" color="#2E9E8F" /></view>
-    <view class="sitem"><image class="ico" src="/assets/icons/music.png" mode="aspectFit" /><text class="grow">背景音乐</text><switch checked="{{bgmOn}}" bindchange="onBgm" color="#2E9E8F" /></view>
-    <view class="sitem"><image class="ico" src="/assets/icons/refresh.png" mode="aspectFit" /><text class="grow">震动反馈</text><switch checked="{{vibrate}}" bindchange="onVibrate" color="#2E9E8F" /></view>
+    <view class="sitem"><image class="ico" src="/assets/icons/volume.png" mode="aspectFit" /><text class="grow">音效</text><switch checked="{{sfx}}" bindchange="onSfx" color="#22D3EE" /></view>
+    <view class="sitem"><image class="ico" src="/assets/icons/music.png" mode="aspectFit" /><text class="grow">背景音乐</text><switch checked="{{bgmOn}}" bindchange="onBgm" color="#22D3EE" /></view>
+    <view class="sitem"><image class="ico" src="/assets/icons/refresh.png" mode="aspectFit" /><text class="grow">震动反馈</text><switch checked="{{vibrate}}" bindchange="onVibrate" color="#22D3EE" /></view>
   </view>
 
   <view class="sec-title"><image class="ico" src="/assets/icons/share.png" mode="aspectFit" />社交与数据</view>
