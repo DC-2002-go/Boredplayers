@@ -17,7 +17,7 @@
     </view>
     <view class="stage">
       <view class="stage-title"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" />本季精选</view>
-      <view class="feature card" bindtap="tapFeature">
+      <view class="feature card {{feature.grade}}" bindtap="tapFeature">
         <view class="fimg">
           <image src="{{feature.image}}" mode="aspectFill" />
           <view class="fmask"></view>

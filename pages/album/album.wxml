@@ -21,7 +21,7 @@
 
   <!-- 卡牌网格 -->
   <view class="grid">
-    <view class="gcard {{item.locked?'locked':''}}" wx:for="{{cards}}" wx:key="cid" bindtap="openCard" data-cid="{{item.cid}}" data-locked="{{item.locked}}">
+    <view class="gcard {{item.grade}} {{item.locked?'locked':''}}" wx:for="{{cards}}" wx:key="cid" bindtap="openCard" data-cid="{{item.cid}}" data-locked="{{item.locked}}">
       <text wx:if="{{!item.locked}}" class="gg tag {{item.grade}}">{{item.grade}}</text>
       <image wx:if="{{item.bgm}}" class="gmusic" src="/assets/icons/music.png" mode="aspectFit" />
       <view class="ci"><image src="{{item.image}}" mode="aspectFill" /></view>

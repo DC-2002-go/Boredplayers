@@ -114,3 +114,11 @@ input, textarea { color: #FFF6E8; }
 .card { border-width: 3rpx; }
 .ico3d { width: 44rpx; height: 44rpx; }
 .coin { background: linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35)); border: 2rpx solid rgba(255,176,46,.6); border-radius: 999rpx; padding: 8rpx 26rpx 8rpx 10rpx; font-size: 30rpx; font-weight: 900; color: #fff; }
+
+/* 卡牌等级边框（卡册/结果） */
+.gcard.UR { border-color: #FF7FA5; box-shadow: 0 12rpx 30rpx rgba(0,0,0,.55), 0 0 30rpx rgba(255,110,160,.65); }
+.gcard.SP { border-color: #B79CFF; box-shadow: 0 12rpx 30rpx rgba(0,0,0,.55), 0 0 28rpx rgba(160,120,255,.6); }
+.gcard.SSR { border-color: #FFD34D; box-shadow: 0 12rpx 30rpx rgba(0,0,0,.55), 0 0 28rpx rgba(255,200,60,.65); }
+.gcard.SR { border-color: #5FB8FF; }
+.gcard.R { border-color: #4FE0A8; }
+.gcard.N { border-color: rgba(184,196,190,.6); }
