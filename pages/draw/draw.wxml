@@ -24,7 +24,7 @@
           <text class="ftag tag {{feature.grade}}">{{feature.grade}}</text>
           <view class="fcap">{{feature.title}} · {{feature.year}}</view>
         </view>
-        <view class="fbody">
+        <image class="frame-overlay" src="/assets/game/cardframe.png" mode="scaleToFill" /><view class="fbody">
           <view class="row"><text class="fname">{{feature.realId}}</text><text class="tag {{feature.grade}}">{{feature.grade}}</text><text class="sub grow" style="text-align:right">{{feature.year}} 年卡</text></view>
           <view class="fdesc">{{feature.desc}}</view>
           <view class="btn btn-sm btn-soft fbtn" catchtap="tapFeature">查看卡牌故事 ›</view>

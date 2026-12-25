@@ -219,3 +219,7 @@ page { height: 100vh; overflow: hidden; }
 .chest image { width: 108rpx; height: 108rpx; }
 .drawbar .dbtn { height: 124rpx; }
 .coin { padding-right: 30rpx; }
+
+/* 原型同款装饰卡框 */
+.stage .feature { border-width: 6rpx; overflow: visible; }
+.frame-overlay { position: absolute; left: -18rpx; right: -18rpx; top: -22rpx; bottom: -18rpx; width: calc(100% + 36rpx); height: calc(100% + 40rpx); z-index: 3; pointer-events: none; filter: drop-shadow(0 0 22rpx rgba(255,170,50,.65)); }
