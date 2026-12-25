@@ -209,3 +209,13 @@ page { height: 100vh; overflow: hidden; }
 .stage .feature.SR { border-color: #5FB8FF; }
 .stage .feature.R { border-color: #4FE0A8; }
 .stage .feature.N { border-color: #B8C4BE; }
+
+/* v5 整屏填充：内容分布到全屏，修复重叠 */
+.page.hud { justify-content: space-between; padding-bottom: 28rpx; }
+.stage .feature .fimg { height: 360rpx; }
+.rail { padding-top: 48rpx; gap: 26rpx; }
+.rail-ico, .rail-ico3d { width: 92rpx; height: 92rpx; }
+.rail-ico .ico, .rail-ico3d image { width: 92rpx; height: 92rpx; }
+.chest image { width: 108rpx; height: 108rpx; }
+.drawbar .dbtn { height: 124rpx; }
+.coin { padding-right: 30rpx; }

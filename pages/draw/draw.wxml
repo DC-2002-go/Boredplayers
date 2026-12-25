@@ -47,14 +47,13 @@
     </view>
   </view>
   <view class="chest-progress"><view class="chest-fill" style="width:{{chestPct}}%"></view></view>
-  <view class="tip">累计抽卡 {{totalDraws}} 次{{nextChestRemain > 0 ? ' · 再抽 ' + nextChestRemain + ' 次开启宝箱' : ' · 有宝箱可开启'}}</view>
+  <view class="tip">累计抽卡 {{totalDraws}} 次 · 收录 {{ownCount}}/{{totalCards}} · 碎片 {{fragments}}{{nextChestRemain > 0 ? ' · 再抽 ' + nextChestRemain + ' 次开启宝箱' : ' · 有宝箱可开启'}}</view>
 
   <!-- 抽卡按钮 -->
   <view class="drawbar">
     <view class="btn btn-line dbtn" bindtap="drawOne"><image class="ico" src="/assets/icons/coin.png" mode="aspectFit" /><view><view>单抽</view><view class="ds">100 钻石</view></view></view>
     <view class="btn btn-main dbtn dbtn-big" bindtap="drawTen"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" style="filter:brightness(0) invert(1)" /><view><view>十连抽</view><view class="ds">900 钻石</view></view></view>
   </view>
-  <view class="tip">收录 {{ownCount}} / {{totalCards}} 张 · 碎片 {{fragments}}</view>
 </view>
 
 <!-- ============ 抽卡结果层（分级特效） ============ -->
