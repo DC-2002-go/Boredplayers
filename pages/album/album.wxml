@@ -5,7 +5,7 @@
       <view class="at-num"><text class="big">{{ownCount}}</text><text class="small"> / {{totalCards}}</text></view>
       <view class="sub" style="font-size:21rpx;margin-top:4rpx">已收录卡牌</view>
     </view>
-    <view class="ring" style="background:conic-gradient(#22D3EE {{pct*3.6}}deg,#2E3A72 0deg)">
+    <view class="ring" style="background:conic-gradient(#FFB02E {{pct*3.6}}deg,#6B4E24 0deg)">
       <view class="ring-in"><text>{{pct}}%</text></view>
     </view>
     <view class="at-right">

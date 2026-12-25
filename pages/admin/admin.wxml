@@ -34,7 +34,7 @@
           <view wx:else class="prev"></view>
           <view class="btn btn-sm btn-soft" data-i="{{index}}" bindtap="chooseCardImage">上传自定义图片</view>
         </view>
-        <view class="sub" style="font-size:19rpx;color:#8490BC">{{item.imageText}} · 上传后替换原图，也可在下方选择预置图</view>
+        <view class="sub" style="font-size:19rpx;color:#A98F68">{{item.imageText}} · 上传后替换原图，也可在下方选择预置图</view>
         <picker range="{{imageNames}}" value="{{item.ii}}" data-i="{{index}}" bindchange="onImage"><view class="pv2" style="padding:12rpx 0">切换预置图 ›</view></picker>
       </view>
       <view wx:if="{{item.isBadge}}" class="badge-note">徽章成长卡：等级由不重复评论人数自动决定，此处等级只读展示。</view>

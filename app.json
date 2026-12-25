@@ -9,15 +9,15 @@
   ],
   "window": {
     "navigationBarTitleText": "铁O传奇",
-    "navigationBarBackgroundColor": "#0D1330",
+    "navigationBarBackgroundColor": "#2A1A0C",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#0A0F24",
+    "backgroundColor": "#1D1208",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#8490BC",
+    "color": "#A98F68",
     "selectedColor": "#F5C451",
-    "backgroundColor": "#0D1330",
+    "backgroundColor": "#2A1A0C",
     "borderStyle": "black",
     "list": [
       { "pagePath": "pages/draw/draw", "text": "抽卡", "iconPath": "assets/tab/draw.png", "selectedIconPath": "assets/tab/draw_on.png" },

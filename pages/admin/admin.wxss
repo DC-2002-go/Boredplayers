@@ -1,37 +1,37 @@
 .ah { display: flex; align-items: center; gap: 16rpx; padding: 6rpx 4rpx 22rpx; }
 .ah .ico { width: 46rpx; height: 46rpx; }
 .atabs { display: flex; flex-wrap: wrap; gap: 10rpx; margin-bottom: 24rpx; }
-.atab { flex: 1 1 0; min-width: 0; text-align: center; padding: 16rpx 6rpx; border-radius: 16rpx; background: #1A2247; border: 1rpx solid #2E3A72; font-size: 21rpx; font-weight: 700; color: #B7C0E4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.atab.on { background: #22D3EE; color: #fff; border-color: transparent; }
-.tip2 { font-size: 21rpx; color: #B7C0E4; line-height: 1.7; background: #1E2A5A; border-radius: 16rpx; padding: 20rpx 22rpx; margin-bottom: 22rpx; }
+.atab { flex: 1 1 0; min-width: 0; text-align: center; padding: 16rpx 6rpx; border-radius: 16rpx; background: #3D2A16; border: 1rpx solid #6B4E24; font-size: 21rpx; font-weight: 700; color: #D8BE96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.atab.on { background: #FFB02E; color: #fff; border-color: transparent; }
+.tip2 { font-size: 21rpx; color: #D8BE96; line-height: 1.7; background: #4A3319; border-radius: 16rpx; padding: 20rpx 22rpx; margin-bottom: 22rpx; }
 
 .acard { padding: 26rpx; margin-bottom: 18rpx; }
 .an { font-size: 27rpx; font-weight: 800; }
-.ad { font-size: 20rpx; color: #8490BC; margin-top: 8rpx; }
+.ad { font-size: 20rpx; color: #A98F68; margin-top: 8rpx; }
 
 /* 表单控件：全移动端纵向自适应，标签在上、控件占满 100% 宽度，杜绝窄屏挤压/溢出 */
 .sheet-form { padding: 28rpx 26rpx 48rpx; max-height: 92vh; }
 .fld2, .fld2.col { display: flex; flex-direction: column; align-items: stretch; gap: 8rpx; padding: 10rpx 0; width: 100%; box-sizing: border-box; }
-.fld2 > text:first-child { width: 100%; max-width: none; min-width: 0; font-size: 22rpx; color: #B7C0E4; line-height: 1.4; }
+.fld2 > text:first-child { width: 100%; max-width: none; min-width: 0; font-size: 22rpx; color: #D8BE96; line-height: 1.4; }
 .fld2 picker { display: block; width: 100%; min-width: 0; }
-.pv2 { display: flex; align-items: center; width: 100%; box-sizing: border-box; min-width: 0; height: 76rpx; padding: 0 20rpx; background: #101736; border: 1rpx solid #2E3A72; border-radius: 14rpx; font-size: 25rpx; color: #7DD3FC; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fld2 input { display: block; width: 100%; box-sizing: border-box; min-width: 0; height: 76rpx; padding: 0 20rpx; background: #101736; border: 1rpx solid #2E3A72; border-radius: 14rpx; font-size: 25rpx; line-height: 76rpx; }
-.fld2 textarea { display: block; width: 100%; box-sizing: border-box; min-width: 0; min-height: 160rpx; background: #101736; border: 1rpx solid #2E3A72; border-radius: 14rpx; padding: 16rpx 20rpx; font-size: 25rpx; line-height: 1.6; }
+.pv2 { display: flex; align-items: center; width: 100%; box-sizing: border-box; min-width: 0; height: 76rpx; padding: 0 20rpx; background: #2E1E10; border: 1rpx solid #6B4E24; border-radius: 14rpx; font-size: 25rpx; color: #FFD27A; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fld2 input { display: block; width: 100%; box-sizing: border-box; min-width: 0; height: 76rpx; padding: 0 20rpx; background: #2E1E10; border: 1rpx solid #6B4E24; border-radius: 14rpx; font-size: 25rpx; line-height: 76rpx; }
+.fld2 textarea { display: block; width: 100%; box-sizing: border-box; min-width: 0; min-height: 160rpx; background: #2E1E10; border: 1rpx solid #6B4E24; border-radius: 14rpx; padding: 16rpx 20rpx; font-size: 25rpx; line-height: 1.6; }
 .ccard { padding: 22rpx 24rpx; margin-bottom: 18rpx; width: 100%; box-sizing: border-box; }
 /* 卡面图上传预览 */
 .imgup { display: flex; align-items: center; gap: 16rpx; padding: 12rpx 0; }
-.imgup .prev { width: 96rpx; height: 96rpx; border-radius: 12rpx; background: #101736; border: 1rpx solid #2E3A72; flex-shrink: 0; }
+.imgup .prev { width: 96rpx; height: 96rpx; border-radius: 12rpx; background: #2E1E10; border: 1rpx solid #6B4E24; flex-shrink: 0; }
 .imgup .btn { flex: 1; }
 /* 用户权限操作 */
-.amin { font-size: 21rpx; font-weight: 800; padding: 8rpx 16rpx; border-radius: 14rpx; background: #1E2A5A; color: #7DD3FC; white-space: nowrap; }
+.amin { font-size: 21rpx; font-weight: 800; padding: 8rpx 16rpx; border-radius: 14rpx; background: #4A3319; color: #FFD27A; white-space: nowrap; }
 .amin.on { background: #4A1E33; color: #D9637F; }
 .cn2 { font-size: 25rpx; font-weight: 800; }
 .badge-note { font-size: 20rpx; color: #F5C451; background: #453410; border-radius: 12rpx; padding: 14rpx; margin-top: 12rpx; line-height: 1.5; }
 
 .ucard2 { display: flex; align-items: center; gap: 18rpx; padding: 24rpx; margin-bottom: 16rpx; }
-.uav { width: 72rpx; height: 72rpx; border-radius: 50%; background: #1E2A5A; color: #7DD3FC; display: flex; align-items: center; justify-content: center; font-size: 30rpx; font-weight: 800; overflow: hidden; flex-shrink: 0; }
+.uav { width: 72rpx; height: 72rpx; border-radius: 50%; background: #4A3319; color: #FFD27A; display: flex; align-items: center; justify-content: center; font-size: 30rpx; font-weight: 800; overflow: hidden; flex-shrink: 0; }
 .uav image { width: 100%; height: 100%; }
 .un2 { font-size: 25rpx; font-weight: 800; }
 .hcard { padding: 24rpx; margin-bottom: 18rpx; }
 .ht { font-size: 25rpx; font-weight: 800; margin-bottom: 14rpx; }
-.hl { font-size: 21rpx; color: #B7C0E4; line-height: 1.9; }
+.hl { font-size: 21rpx; color: #D8BE96; line-height: 1.9; }
