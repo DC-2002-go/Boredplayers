@@ -97,3 +97,7 @@ view, text, image, scroll-view, input, textarea, button { box-sizing: border-box
 
 /* 输入框统一深色 */
 input, textarea { color: #FFF6E8; }
+
+/* 线条图标在深色底上统一鎏金显形 */
+.ico, .ico-s { filter: brightness(0) invert(82%) sepia(55%) saturate(420%) hue-rotate(2deg) drop-shadow(0 2rpx 4rpx rgba(0,0,0,.45)); }
+.coin .ico, .brand .bl image { filter: none; }

@@ -1,6 +1,6 @@
-<view class="page">
-  <!-- 品牌栏 -->
-  <view class="brand">
+<view class="page hud">
+  <!-- 顶部 HUD：头像 / 标题 / 钻石 -->
+  <view class="brand hud-top">
     <view class="bl"><image src="/assets/icons/egg.png" mode="aspectFit" /></view>
     <view>
       <view class="bt">铁O传奇</view>
@@ -9,25 +9,27 @@
     <view class="coin" bindtap="openCoins"><image class="ico" src="/assets/icons/diamond.png" mode="aspectFit" /><text>{{coins}}</text></view>
   </view>
 
-  <!-- 签到 / 徽章 小按钮 -->
-  <view class="minis">
-    <view class="mini" bindtap="openCheckin"><image class="ico" src="/assets/icons/gift.png" mode="aspectFit" /><view><view class="mt">每日签到</view><view class="ms">+200 钻石</view></view></view>
-    <view class="mini" bindtap="openBadge"><image class="ico" src="/assets/icons/medal.png" mode="aspectFit" /><view><view class="mt">徽章墙</view><view class="ms">已解锁 {{badgeCount}} 枚</view></view></view>
-  </view>
-
-  <!-- 精选卡 -->
-  <view class="sec-title"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" />本季精选</view>
-  <view class="feature card" bindtap="tapFeature">
-    <view class="fimg">
-      <image src="{{feature.image}}" mode="aspectFill" />
-      <view class="fmask"></view>
-      <text class="ftag tag {{feature.grade}}">{{feature.grade}}</text>
-      <view class="fcap">{{feature.title}} · {{feature.year}}</view>
+  <!-- 中央舞台：两侧功能栏 + 精选卡 -->
+  <view class="stage-wrap">
+    <view class="rail rail-l">
+      <view class="rail-btn" bindtap="openCheckin"><view class="rail-ico"><image class="ico" src="/assets/icons/gift.png" mode="aspectFit" /></view><view class="rail-t">每日签到</view><view class="rail-s">+200 钻石</view></view>
+      <view class="rail-btn" bindtap="openBadge"><view class="rail-ico"><image class="ico" src="/assets/icons/medal.png" mode="aspectFit" /></view><view class="rail-t">徽章墙</view><view class="rail-s">已解锁 {{badgeCount}} 枚</view></view>
     </view>
-    <view class="fbody">
-      <view class="row"><text class="fname">{{feature.realId}}</text><text class="tag {{feature.grade}}">{{feature.grade}}</text><text class="sub grow" style="text-align:right">{{feature.year}} 年卡</text></view>
-      <view class="fdesc">{{feature.desc}}</view>
-      <view class="btn btn-sm btn-soft fbtn" catchtap="tapFeature">查看卡牌故事 ›</view>
+    <view class="stage">
+      <view class="stage-title"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" />本季精选</view>
+      <view class="feature card" bindtap="tapFeature">
+        <view class="fimg">
+          <image src="{{feature.image}}" mode="aspectFill" />
+          <view class="fmask"></view>
+          <text class="ftag tag {{feature.grade}}">{{feature.grade}}</text>
+          <view class="fcap">{{feature.title}} · {{feature.year}}</view>
+        </view>
+        <view class="fbody">
+          <view class="row"><text class="fname">{{feature.realId}}</text><text class="tag {{feature.grade}}">{{feature.grade}}</text><text class="sub grow" style="text-align:right">{{feature.year}} 年卡</text></view>
+          <view class="fdesc">{{feature.desc}}</view>
+          <view class="btn btn-sm btn-soft fbtn" catchtap="tapFeature">查看卡牌故事 ›</view>
+        </view>
+      </view>
     </view>
   </view>
 
@@ -45,7 +47,7 @@
   <!-- 抽卡按钮 -->
   <view class="drawbar">
     <view class="btn btn-line dbtn" bindtap="drawOne"><image class="ico" src="/assets/icons/coin.png" mode="aspectFit" /><view><view>单抽</view><view class="ds">100 钻石</view></view></view>
-    <view class="btn btn-main dbtn" bindtap="drawTen"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" style="filter:brightness(0) invert(1)" /><view><view>十连抽</view><view class="ds">900 钻石</view></view></view>
+    <view class="btn btn-main dbtn dbtn-big" bindtap="drawTen"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" style="filter:brightness(0) invert(1)" /><view><view>十连抽</view><view class="ds">900 钻石</view></view></view>
   </view>
   <view class="tip">收录 {{ownCount}} / {{totalCards}} 张 · 碎片 {{fragments}}</view>
 </view>
