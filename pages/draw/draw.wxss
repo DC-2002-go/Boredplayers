@@ -148,3 +148,17 @@
 .stage .feature .fimg { height: 400rpx; }
 .dbtn-big { flex: 1.35; font-size: 34rpx; border-radius: 28rpx; }
 .rate { background: linear-gradient(160deg, rgba(74,51,25,.92), rgba(46,30,16,.96)); }
+
+/* v3: 浮动功能图标 + 大标题 + 超大按钮 */
+.rail { width: 118rpx; }
+.rail-btn { background: none; border: none; box-shadow: none; padding: 6rpx 0; }
+.rail-ico { width: 96rpx; height: 96rpx; background: none; box-shadow: none; }
+.rail-ico .ico, .rail-ico3d image { width: 96rpx; height: 96rpx; filter: drop-shadow(0 8rpx 12rpx rgba(0,0,0,.55)); }
+.rail-ico3d { width: 96rpx; height: 96rpx; margin: 0 auto 4rpx; }
+.rail-t { font-size: 24rpx; color: #fff; text-shadow: 0 2rpx 0 #5C3400, 2rpx 0 0 #5C3400, -2rpx 0 0 #5C3400, 0 -2rpx 0 #5C3400, 0 6rpx 14rpx rgba(0,0,0,.6); }
+.rail-s { color: #FFE9B0; font-weight: 800; text-shadow: 0 2rpx 6rpx rgba(0,0,0,.7); }
+.stage-title { font-size: 52rpx; color: #FFF3D6; letter-spacing: 4rpx; text-shadow: 0 3rpx 0 #B85C00, 0 6rpx 0 rgba(90,45,0,.9), 0 0 34rpx rgba(255,150,40,.8); }
+.stage .feature { transform: rotate(-1deg); border: 4rpx solid #FFB02E; box-shadow: 0 24rpx 60rpx rgba(0,0,0,.65), 0 0 44rpx rgba(255,150,40,.35); }
+.drawbar .dbtn { height: 128rpx; font-size: 36rpx; }
+.drawbar .dbtn-big { font-size: 44rpx; }
+.bt { font-size: 38rpx; text-shadow: 0 3rpx 0 rgba(90,45,0,.9), 0 0 24rpx rgba(255,150,40,.6); }

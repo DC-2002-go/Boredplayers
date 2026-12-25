@@ -1,4 +1,5 @@
 {
   "navigationBarTitleText": "排行榜",
-  "usingComponents": {}
+  "usingComponents": {},
+  "navigationStyle": "custom"
 }

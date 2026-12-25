@@ -1,4 +1,5 @@
 {
   "navigationBarTitleText": "卡册",
-  "usingComponents": {}
+  "usingComponents": {},
+  "navigationStyle": "custom"
 }

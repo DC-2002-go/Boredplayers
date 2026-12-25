@@ -101,3 +101,16 @@ input, textarea { color: #FFF6E8; }
 /* 线条图标在深色底上统一鎏金显形 */
 .ico, .ico-s { filter: brightness(0) invert(82%) sepia(55%) saturate(420%) hue-rotate(2deg) drop-shadow(0 2rpx 4rpx rgba(0,0,0,.45)); }
 .coin .ico, .brand .bl image { filter: none; }
+
+/* ===== v3 游戏组件 overhaul：立体按钮/描边字/金属框 ===== */
+.page { padding-top: 110rpx; }
+.btn { border-radius: 24rpx; box-shadow: 0 8rpx 0 rgba(90,45,0,.85), 0 16rpx 32rpx rgba(0,0,0,.45), inset 0 2rpx 0 rgba(255,255,255,.65); letter-spacing: 2rpx; }
+.btn:active { transform: translateY(5rpx); box-shadow: 0 3rpx 0 rgba(90,45,0,.85), inset 0 2rpx 0 rgba(255,255,255,.5); }
+.btn-main { background: linear-gradient(180deg,#FFE873,#FFB02E 55%,#F58A07); color: #6B3400; border: 3rpx solid #FFF0B8; }
+.tag { border: 2rpx solid rgba(255,255,255,.75); box-shadow: 0 4rpx 10rpx rgba(0,0,0,.45); font-weight: 900; }
+.chip { border: 3rpx solid rgba(255,176,46,.5); background: linear-gradient(180deg,#5C4020,#3A2812); color: #FFE9B0; font-weight: 900; box-shadow: 0 6rpx 0 rgba(0,0,0,.5); padding: 14rpx 34rpx; }
+.chip.on { background: linear-gradient(180deg,#FFE873,#F58A07); color: #6B3400; border-color: #FFF0B8; }
+.gcard { border: 3rpx solid rgba(255,176,46,.55); border-radius: 20rpx; box-shadow: 0 12rpx 28rpx rgba(0,0,0,.5), inset 0 0 0 2rpx rgba(0,0,0,.35); background: linear-gradient(165deg,#4A3319,#2E1E0F); }
+.card { border-width: 3rpx; }
+.ico3d { width: 44rpx; height: 44rpx; }
+.coin { background: linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35)); border: 2rpx solid rgba(255,176,46,.6); border-radius: 999rpx; padding: 8rpx 26rpx 8rpx 10rpx; font-size: 30rpx; font-weight: 900; color: #fff; }

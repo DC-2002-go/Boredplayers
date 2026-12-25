@@ -6,14 +6,14 @@
       <view class="bt">铁O传奇</view>
       <view class="bs">DANK1NG 主播卡牌收藏</view>
     </view>
-    <view class="coin" bindtap="openCoins"><image class="ico" src="/assets/icons/diamond.png" mode="aspectFit" /><text>{{coins}}</text></view>
+    <view class="coin" bindtap="openCoins"><image class="ico3d" src="/assets/game/diamond3d.png" mode="aspectFit" /><text>{{coins}}</text></view>
   </view>
 
   <!-- 中央舞台：两侧功能栏 + 精选卡 -->
   <view class="stage-wrap">
     <view class="rail rail-l">
-      <view class="rail-btn" bindtap="openCheckin"><view class="rail-ico"><image class="ico" src="/assets/icons/gift.png" mode="aspectFit" /></view><view class="rail-t">每日签到</view><view class="rail-s">+200 钻石</view></view>
-      <view class="rail-btn" bindtap="openBadge"><view class="rail-ico"><image class="ico" src="/assets/icons/medal.png" mode="aspectFit" /></view><view class="rail-t">徽章墙</view><view class="rail-s">已解锁 {{badgeCount}} 枚</view></view>
+      <view class="rail-btn" bindtap="openCheckin"><view class="rail-ico"><image class="ico" src="/assets/game/chest.png" mode="aspectFit" /></view><view class="rail-t">每日签到</view><view class="rail-s">+200 钻石</view></view>
+      <view class="rail-btn" bindtap="openBadge"><view class="rail-ico"><image class="ico" src="/assets/game/medal3d.png" mode="aspectFit" /></view><view class="rail-t">徽章墙</view><view class="rail-s">已解锁 {{badgeCount}} 枚</view></view>
     </view>
     <view class="stage">
       <view class="stage-title"><image class="ico" src="/assets/icons/sparkle.png" mode="aspectFit" />本季精选</view>
@@ -30,6 +30,10 @@
           <view class="btn btn-sm btn-soft fbtn" catchtap="tapFeature">查看卡牌故事 ›</view>
         </view>
       </view>
+    </view>
+    <view class="rail rail-r">
+      <view class="rail-btn" bindtap="openCoins"><view class="rail-ico3d"><image src="/assets/game/diamond3d.png" mode="aspectFit" /></view><view class="rail-t">钻石途径</view></view>
+      <view class="rail-btn" bindtap="tapFeature"><view class="rail-ico3d"><image src="/assets/game/cardpack.png" mode="aspectFit" /></view><view class="rail-t">卡牌故事</view></view>
     </view>
   </view>
 
