@@ -38,6 +38,17 @@
   </view>
 
 
+  <!-- 累计宝箱 -->
+  <view class="chests">
+    <view class="chest {{item.canClaim ? 'ready' : ''}}" wx:for="{{chests}}" wx:key="k" bindtap="openChest" data-k="{{item.k}}">
+      <image src="/assets/game/chest.png" mode="aspectFit" />
+      <view class="chest-t">{{item.label}}</view>
+      <view class="chest-s">{{item.canClaim ? '可开启' : (item.remain > 0 ? '还差 ' + item.remain + ' 抽' : '已领取')}}</view>
+    </view>
+  </view>
+  <view class="chest-progress"><view class="chest-fill" style="width:{{chestPct}}%"></view></view>
+  <view class="tip">累计抽卡 {{totalDraws}} 次{{nextChestRemain > 0 ? ' · 再抽 ' + nextChestRemain + ' 次开启宝箱' : ' · 有宝箱可开启'}}</view>
+
   <!-- 抽卡按钮 -->
   <view class="drawbar">
     <view class="btn btn-line dbtn" bindtap="drawOne"><image class="ico" src="/assets/icons/coin.png" mode="aspectFit" /><view><view>单抽</view><view class="ds">100 钻石</view></view></view>

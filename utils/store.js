@@ -15,6 +15,8 @@ const S = {
   owned: new Set(),       // 已收录 card_id 集合
   coins: D.INIT_COINS,
   fragments: 24,
+  totalDraws: 0,          // 累计抽卡次数（宝箱里程碑）
+  chestsClaimed: {},      // {small:0,mid:0,big:0} 已领取次数
   checkinDays: [],        // 已签到日期
   tasks: {},              // day -> { share, fanbadge, level }
   comments: {},           // card_id -> 评论数组（含云端与本地）
@@ -294,10 +296,65 @@ async function doDraw(n) {
     }
     res.push({ a: pick.a, y: pick.y, card: pick.card, isNew });
   }
+  S.totalDraws += n; saveChestState();
   await saveWallet();
   emit();
   return { ok: true, res, cost };
 }
+
+// ---------- 累计抽卡宝箱 ----------
+// 里程碑：10抽小宝箱+200钻；30抽中宝箱+500钻+20碎片；50抽大宝箱必得SR+卡+1000钻，之后每50抽循环大宝箱
+const CHESTS = [
+  { k: 'small', need: 10, coins: 200, fragments: 0, label: '10抽宝箱' },
+  { k: 'mid', need: 30, coins: 500, fragments: 20, label: '30抽宝箱' },
+  { k: 'big', need: 50, coins: 1000, fragments: 0, label: '50抽宝箱', srCard: true }
+];
+function loadChestState() {
+  try {
+    const v = wx.getStorageSync('chestState');
+    if (v) { S.totalDraws = v.totalDraws || 0; S.chestsClaimed = v.chestsClaimed || {}; }
+  } catch (e) {}
+}
+function saveChestState() {
+  try { wx.setStorageSync('chestState', { totalDraws: S.totalDraws, chestsClaimed: S.chestsClaimed }); } catch (e) {}
+}
+function chestInfo() {
+  return CHESTS.map(c => {
+    const claimed = S.chestsClaimed[c.k] || 0;
+    const earned = c.k === 'big' ? Math.floor(S.totalDraws / 50) : (S.totalDraws >= c.need ? 1 : 0);
+    return Object.assign({}, c, { claimed, canClaim: earned > claimed,
+      remain: c.k === 'big' ? (50 - (S.totalDraws % 50)) % 50 : Math.max(0, c.need - S.totalDraws) });
+  });
+}
+async function claimChest(k) {
+  const info = chestInfo().find(c => c.k === k);
+  if (!info) return { ok: false, msg: '宝箱不存在' };
+  if (!info.canClaim) return { ok: false, msg: info.remain > 0 ? ('再抽 ' + info.remain + ' 次开启') : '已领取' };
+  S.chestsClaimed[k] = (S.chestsClaimed[k] || 0) + 1;
+  S.coins += info.coins; S.fragments += info.fragments;
+  let card = null;
+  if (info.srCard) {
+    const pool = allCards().filter(x => ['SR', 'SSR', 'SP', 'UR'].includes(x.card.grade));
+    if (pool.length) {
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      card = pick;
+      if (!S.owned.has(pick.card.card_id)) {
+        S.owned.add(pick.card.card_id);
+        if (S.mode === 'cloud') {
+          cloud.database.from('user_cards').insert({
+            card_id: pick.card.card_id, anchor_id: pick.a.id, year: String(pick.y), grade: pick.card.grade, owner_name: myNick()
+          }).then(() => {});
+        }
+      } else { S.fragments += D.DECOMPOSE[pick.card.grade] || 5; }
+    }
+  }
+  saveChestState();
+  await saveWallet();
+  emit();
+  return { ok: true, info, card };
+}
+loadChestState();
+
 async function saveWallet() {
   if (S.mode !== 'cloud') return;
   try {
@@ -530,5 +587,5 @@ module.exports = {
   anchorById, badgeGrade, badgeTier, badgeNext, badgeCommenterCount, cardOf, allCards, totalCards, ownCount, cardById,
   doDraw, commentsOf, likeText, postComment, toggleLike, checkedToday, checkin, claimTask, taskDone,
   boards, boardData, myRank, isAdmin, adminSaveAnchor, adminDeleteAnchor, adminSaveCard,
-  adminListUsers, adminSetAdminById, adminSetAdmin, uploadCardImage, today
+  chestInfo, claimChest, adminListUsers, adminSetAdminById, adminSetAdmin, uploadCardImage, today
 };

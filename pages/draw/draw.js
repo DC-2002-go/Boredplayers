@@ -9,7 +9,7 @@ Page({
     result: { show: false, list: [], isTen: false, title: '' },
     sheet: { show: false, type: '', title: '', icon: '' },
     cal: [], badges: [], checkedToday: false,
-    coinTasks: [], fanLevel: 10, fanImg: '', fanReward: 100
+    coinTasks: [], chests: [], totalDraws: 0, chestPct: 0, nextChestRemain: 10, fanLevel: 10, fanImg: '', fanReward: 100
   },
 
   async onLoad() {
@@ -29,7 +29,9 @@ Page({
     const rates = D.GRADES.map(g => ({ g, p: D.RATE[g], w: Math.max(3, D.RATE[g]) }));
     this.setData({
       coins: S.coins, fragments: S.fragments, ownCount: store.ownCount(), totalCards: store.totalCards(),
-      badgeCount: this.badgeUnlocked(), rates,
+      badgeCount: this.badgeUnlocked(), rates, chests: store.chestInfo(), totalDraws: S.totalDraws,
+      chestPct: Math.min(100, (S.totalDraws % 50) / 50 * 100),
+      nextChestRemain: (store.chestInfo().find(c => c.canClaim) ? 0 : Math.min.apply(null, store.chestInfo().filter(c => c.remain > 0).map(c => c.remain).concat([50]))),
       feature: { image: fc.image && /^(https?:\/\/|data:)/i.test(fc.image) ? fc.image : ('/' + (fc.image || 'assets/cards/danking_2020.jpg')), grade: fc.grade, title: fc.title, year: 2020, realId: a ? a.real_id : 'DANK1NG', desc: fc.descr }
     });
     this.buildCal(); this.buildBadges(); this.buildCoinTasks();
@@ -65,6 +67,17 @@ Page({
       { k: 'fanbadge', icon: 'medal', title: '上传粉丝灯牌截图 · 等级×10 💎', desc: '选择灯牌等级并上传截图，审核后发放', btn: '上传', done: store.taskDone('fanbadge') },
       { k: 'checkin', icon: 'gift', title: '每日签到 · +200 💎', desc: '14 日签到日历，连续签到额外奖励', btn: '去签到', done: store.checkedToday() }
     ] });
+  },
+
+  async openChest(e) {
+    const k = e.currentTarget.dataset.k;
+    const r = await store.claimChest(k);
+    if (!r.ok) { wx.showToast({ title: r.msg, icon: 'none' }); return; }
+    let msg = '+' + r.info.coins + ' 钻石';
+    if (r.info.fragments) msg += ' +' + r.info.fragments + ' 碎片';
+    if (r.card) msg += ' · ' + r.card.card.grade + ' ' + r.card.card.title;
+    wx.showModal({ title: '宝箱开启', content: msg, showCancel: false });
+    this.refresh();
   },
 
   // 抽卡

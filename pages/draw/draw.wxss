@@ -172,3 +172,14 @@ page { height: 100vh; overflow: hidden; }
 @keyframes titleGlow { 0%,100% { text-shadow: 0 3rpx 0 #B85C00, 0 6rpx 0 rgba(90,45,0,.9), 0 0 22rpx rgba(255,150,40,.6); } 50% { text-shadow: 0 3rpx 0 #B85C00, 0 6rpx 0 rgba(90,45,0,.9), 0 0 48rpx rgba(255,180,60,1); } }
 .dbtn-big { animation: btnGlow 1.8s ease-in-out infinite; }
 @keyframes btnGlow { 0%,100% { box-shadow: 0 8rpx 0 rgba(90,45,0,.85), 0 0 24rpx rgba(255,170,50,.45); } 50% { box-shadow: 0 8rpx 0 rgba(90,45,0,.85), 0 0 54rpx rgba(255,190,70,.9); } }
+
+.chests { display: flex; justify-content: space-around; margin: 10rpx 0 4rpx; }
+.chest { text-align: center; opacity: .75; }
+.chest image { width: 104rpx; height: 104rpx; filter: drop-shadow(0 10rpx 14rpx rgba(0,0,0,.55)); }
+.chest.ready { opacity: 1; animation: chestBounce 1s ease-in-out infinite; }
+.chest.ready image { filter: drop-shadow(0 0 26rpx rgba(255,190,70,.95)); }
+@keyframes chestBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10rpx); } }
+.chest-t { font-size: 24rpx; font-weight: 900; color: #FFF1D6; text-shadow: 0 2rpx 0 #5C3400; }
+.chest-s { font-size: 20rpx; color: #FFE9B0; font-weight: 800; }
+.chest-progress { height: 20rpx; margin: 10rpx 24rpx 4rpx; background: rgba(0,0,0,.6); border: 2rpx solid rgba(255,176,46,.7); border-radius: 999rpx; overflow: hidden; }
+.chest-fill { height: 100%; background: linear-gradient(90deg,#F58A07,#FFE873); box-shadow: 0 0 18rpx #FFB02E; transition: width .4s; }
