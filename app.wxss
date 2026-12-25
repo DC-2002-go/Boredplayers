@@ -128,3 +128,7 @@ input, textarea { color: #FFF6E8; }
 .sec-title { font-size: 36rpx; font-weight: 900; color: #FFF3D6; letter-spacing: 3rpx; text-shadow: 0 3rpx 0 #B85C00, 0 0 26rpx rgba(255,150,40,.7); }
 .row, .sitem { border-bottom: 1rpx solid rgba(255,176,46,.22); }
 switch { transform: scale(1.15); }
+
+/* 组件质感：条纹鎏金按钮 */
+.btn-main { background: repeating-linear-gradient(115deg, rgba(255,255,255,.16) 0 18rpx, transparent 18rpx 36rpx), linear-gradient(180deg,#FFE873,#FFB02E 55%,#F58A07); }
+.card { background: linear-gradient(160deg, rgba(84,58,28,.94), rgba(46,30,16,.97)); }

@@ -1,6 +1,6 @@
 <view class="page">
   <view class="rhead">
-    <image class="ico" src="/assets/icons/trophy.png" mode="aspectFit" />
+    <image class="ico" src="/assets/game/trophy3d.png" mode="aspectFit" />
     <view><view style="font-size:30rpx;font-weight:800">分角色排行榜</view><view class="sub" style="font-size:20rpx;margin-top:4rpx">按已收录卡牌数排名 · 榜单名取主播真实 ID</view></view>
   </view>
 

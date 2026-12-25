@@ -26,3 +26,7 @@
 
 .gcard .ci { height: 190rpx; }
 .chips { white-space: nowrap; }
+
+.atop { padding: 28rpx; }
+.chip { font-size: 27rpx; }
+.gcard .cb { background: linear-gradient(180deg, rgba(46,30,16,.85), rgba(30,19,8,.95)); }

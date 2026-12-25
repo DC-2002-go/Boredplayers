@@ -29,3 +29,6 @@
 .group { border-width: 3rpx; }
 
 .group, .ucard { background: linear-gradient(160deg, rgba(74,51,25,.92), rgba(46,30,16,.96)); }
+
+.sitem .ico, .row .ico { width: 44rpx; height: 44rpx; }
+.sec-title { margin: 26rpx 4rpx 14rpx; }
