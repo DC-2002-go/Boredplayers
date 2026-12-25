@@ -1,7 +1,7 @@
 // 静态规则与初始数据（对应云端 anchors / cards / badge_growth 等表的初始数据）
 // 云端数据可用时优先用云端；此处常量作为规则定义与演示数据兜底。
 const GRADES = ['UR', 'SP', 'SSR', 'SR', 'R', 'N'];
-const RATE = { UR: 0.5, SP: 1.5, SSR: 4, SR: 12, R: 32, N: 50 };
+const RATE = { UR: 0.2, SP: 0.8, SSR: 2, SR: 7, R: 35, N: 55 };
 const DECOMPOSE = { N: 1, R: 2, SR: 5, SSR: 15, SP: 40, UR: 100 };
 const INIT_COINS = 600;
 const COST_ONE = 100, COST_TEN = 900;

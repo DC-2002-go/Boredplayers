@@ -37,16 +37,6 @@
     </view>
   </view>
 
-  <!-- 概率公示 -->
-  <view class="rate card">
-    <view class="rhead">掉落概率公示 <text class="muted">（每次抽卡独立判定）</text></view>
-    <view class="rbar">
-      <block wx:for="{{rates}}" wx:key="g"><view class="rseg {{item.g}}" style="width:{{item.w}}%"></view></block>
-    </view>
-    <view class="rlegend">
-      <view class="rl" wx:for="{{rates}}" wx:key="g"><text class="tag {{item.g}}">{{item.g}}</text><text class="muted">{{item.p}}%</text></view>
-    </view>
-  </view>
 
   <!-- 抽卡按钮 -->
   <view class="drawbar">
