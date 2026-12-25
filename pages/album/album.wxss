@@ -23,3 +23,6 @@
 .atop { border: 3rpx solid rgba(255,176,46,.6); box-shadow: 0 16rpx 40rpx rgba(0,0,0,.55), 0 0 30rpx rgba(255,170,50,.3); }
 .ring { box-shadow: 0 0 30rpx rgba(255,170,50,.6); }
 .frag { border-width: 3rpx; }
+
+.gcard .ci { height: 190rpx; }
+.chips { white-space: nowrap; }

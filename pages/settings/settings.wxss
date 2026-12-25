@@ -27,3 +27,5 @@
 .un { font-size: 36rpx; font-weight: 900; color: #FFF3D6; text-shadow: 0 2rpx 0 #5C3400; }
 .sitem { padding: 24rpx 10rpx; font-weight: 800; color: #FFF1D6; }
 .group { border-width: 3rpx; }
+
+.group, .ucard { background: linear-gradient(160deg, rgba(74,51,25,.92), rgba(46,30,16,.96)); }

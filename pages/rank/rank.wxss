@@ -50,3 +50,12 @@
 .ritem { display: flex; align-items: center; gap: 16rpx; padding: 18rpx 8rpx; border-bottom: 1rpx solid rgba(255,176,46,.22); }
 .rk { font-size: 34rpx; font-weight: 900; color: #FFD34D; text-shadow: 0 2rpx 0 #5C3400; width: 56rpx; text-align: center; }
 .myrank { border: 3rpx solid #FFB02E; box-shadow: 0 0 30rpx rgba(255,170,50,.5); }
+
+/* 榜单切换修复：换行标签 */
+.boards { flex-wrap: wrap; }
+.bcard { flex: none; padding: 16rpx 26rpx; white-space: nowrap; }
+.rhead { display: flex; align-items: center; gap: 14rpx; margin-bottom: 20rpx; }
+.pod { width: 180rpx; }
+.pbase { margin-top: 10rpx; padding: 14rpx 0; border-radius: 14rpx; font-size: 34rpx; font-weight: 900; color: #fff; background: linear-gradient(180deg,#8FA8C8,#5B7CA6); }
+.pod1 .pbase { background: linear-gradient(180deg,#FFE873,#F58A07); color: #6B3400; padding: 26rpx 0; }
+.pod3 .pbase { background: linear-gradient(180deg,#E09A5A,#A8642E); }
